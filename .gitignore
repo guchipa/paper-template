@@ -1,0 +1,16 @@
+# LaTeX中間ファイル
+*.aux
+*.log
+*.synctex.gz
+*.bbl
+*.blg
+*.dvi
+*.fls
+*.fdb_latexmk
+
+# Python
+__pycache__/
+.venv/
+
+# 出力
+paper/out/

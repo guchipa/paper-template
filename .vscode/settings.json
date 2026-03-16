@@ -1,0 +1,128 @@
+{
+  "latex-workshop.latex.outDir": ".",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "platex",
+      "command": "platex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-kanji=utf8",
+        "-output-directory=out",
+        "%DOC%"
+      ],
+      "env": {
+        "TEXINPUTS": ".;./style//;"
+      }
+    },
+    {
+      "name": "pbibtex",
+      "command": "pbibtex",
+      "args": [
+        "-kanji=utf8",
+        "out/%DOCFILE%"
+      ],
+      "env": {
+        "BSTINPUTS": ".;./style//;"
+      }
+    },
+    {
+      "name": "dvipdfmx",
+      "command": "dvipdfmx",
+      "args": [
+        "-o",
+        "%DOCFILE%.pdf",
+        "out/%DOCFILE%"
+      ],
+      "env": {}
+    },
+    // ▼ 【追加】SyncTeXファイルを移動させるツール (Windows用)
+    {
+      "name": "move_synctex",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "move /y out\\%DOCFILE%.synctex.gz ."
+      ],
+      "env": {}
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "platex*2 -> dvipdfmx (No BibTeX)",
+      "tools": [
+        "platex",
+        "platex",
+        "move_synctex", // ▼ 移動を実行
+        "dvipdfmx"
+      ]
+    },
+    {
+      "name": "platex -> pbibtex -> platex*2 -> dvipdfmx",
+      "tools": [
+        "platex",
+        "pbibtex",
+        "platex",
+        "platex",
+        "move_synctex", // ▼ 移動を実行
+        "dvipdfmx"
+      ]
+    },
+    {
+      "name": "platex -> dvipdfmx",
+      "tools": [
+        "platex",
+        "move_synctex", // ▼ 移動を実行
+        "dvipdfmx"
+      ]
+    }
+  ],
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.formatting.latexindent.path": "latexindent",
+  "latex-workshop.latex.recipe.default": "platex -> pbibtex -> platex*2 -> dvipdfmx",
+  "latex-workshop.latex.clean.fileTypes": [
+    "*.aux",
+    "*.bbl",
+    "*.blg",
+    "*.idx",
+    "*.ind",
+    "*.lof",
+    "*.lot",
+    "*.out",
+    "*.toc",
+    "*.acn",
+    "*.acr",
+    "*.alg",
+    "*.glg",
+    "*.glo",
+    "*.gls",
+    "*.fls",
+    "*.log",
+    "*.fdb_latexmk",
+    "*.snm",
+    "*.synctex(busy)",
+    "*.synctex.gz(busy)",
+    "*.nav",
+    "*.vrb",
+    "*.dvi"
+  ],
+  "latex-workshop.latex.clean.args": [
+    "-outdir=out",
+    "-c",
+    "%TEX%"
+  ],
+  // 全角記号をハイライトしない
+  "editor.unicodeHighlight.allowedCharacters": {
+    "，": true,
+    "．": true,
+    "！": true,
+    "？": true,
+    "［": true,
+    "］": true,
+    "｛": true,
+    "｝": true,
+    "＜": true,
+    "＞": true,
+  },
+}
